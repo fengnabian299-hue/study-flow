@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B412D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>青雾学时 · StudyFlow 多端学习计时与笔记</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-root">
+    <!-- 电脑桌面应用 / 鸿蒙平板横屏端：左侧深森林绿窄边导航栏 -->
+    <aside class="side-rail">
+      <div style="display:flex; flex-direction:column; align-items:center;">
+        <div class="brand-box" title="青雾学时 StudyFlow">
+          <div class="brand-inner">⏱</div>
+        </div>
+        <nav class="rail-nav">
+          <button class="rail-btn active" id="rail-timer" onclick="App.setPage('timer')" title="专注计时（默认正计时）">
+            <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 3h6"/></svg>
+          </button>
+          <button class="rail-btn" id="rail-notes" onclick="App.setPage('notes')" title="学习笔记（PDF / 图片 / 文字）">
+            <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6M9 17h4"/></svg>
+          </button>
+          <button class="rail-btn" id="rail-stats" onclick="App.setPage('stats')" title="学习统计（当日 / 总时长 / 有效日均）">
+            <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></svg>
+          </button>
+          <button class="rail-btn" id="rail-sync" onclick="App.setPage('sync')" title="多端实时同步与 AI 插件">
+            <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2L12 3z"/></svg>
+          </button>
+        </nav>
+      </div>
+      <div class="rail-status" onclick="App.setPage('sync')" style="cursor:pointer;">
+        <span id="rail-dot" class="status-dot"></span>
+        <span id="rail-status-label">已互通</span>
+      </div>
+    </aside>
+
+    <!-- 右侧主内容区 -->
+    <div class="main-column">
+      <header class="top-header">
+        <div class="header-left">
+          <div class="header-title" id="header-title">专注计时 · 默认正向计时</div>
+          <div class="sync-pill desktop-only" id="header-sync-pill">
+            <span id="header-dot" style="width:8px;height:8px;border-radius:50%;background:#FFFFFF;display:inline-block;"></span>
+            <span id="header-sync-text">Supabase 云端实时同步</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="header-chip" onclick="App.manualSync()" title="立即与云端同步">↻ 同步</button>
+          <button class="header-chip" onclick="App.setPage('sync')" id="header-code-chip">配对码</button>
+        </div>
+      </header>
+
+      <main class="mist-workspace">
+        <div class="workspace-inner" id="app-view"></div>
+      </main>
+    </div>
+
+    <!-- 安卓手机端 / 竖屏端：底部深森林绿悬浮胶囊导航 -->
+    <nav class="mobile-dock">
+      <button class="dock-btn active" id="dock-timer" onclick="App.setPage('timer')">⏱ 计时</button>
+      <button class="dock-btn" id="dock-notes" onclick="App.setPage('notes')">📝 笔记</button>
+      <button class="dock-btn" id="dock-stats" onclick="App.setPage('stats')">📊 统计</button>
+      <button class="dock-btn" id="dock-sync" onclick="App.setPage('sync')">☁️ 互通</button>
+    </nav>
+  </div>
+
+  <!-- 全屏边看 PDF/图片 边悬浮正计时阅读器 -->
+  <div id="fullscreen-reader" class="fullscreen-modal" style="display:none;"></div>
+
+  <!-- 全局轻提示 -->
+  <div id="toast" class="toast-box" style="display:none;"></div>
+
+  <script src="./supabase-sync.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.StudyFlow" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:statusBarColor">#1B5E28</item>
+        <item name="android:navigationBarColor">#1B412D</item>
+        <item name="android:windowBackground">#1B412D</item>
+    </style>
+</resources>

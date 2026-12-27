@@ -1,0 +1,18 @@
+{
+  "name": "青雾学时 · StudyFlow",
+  "short_name": "青雾学时",
+  "description": "多端实时互通的学习计时与学科笔记软件",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1B412D",
+  "theme_color": "#1B412D",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

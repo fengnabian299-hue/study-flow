@@ -1,0 +1,8 @@
+config.json
+desktop/userdata/
+releases/
+*.exe
+*.keystore
+*.jks
+__pycache__/
+.DS_Store
